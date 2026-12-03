@@ -2,13 +2,50 @@
 
 ---
 
-## immunarch 0.12.0 (current development version)
+## immunarch 0.11.0.900X (development version)
+
+> This is a development version for the next `0.12.0` release, planned for January 2027.
+
+Reducing the number of packages users need to install was a major reason for
+refactoring immunarch and retiring the v0 API.
+
+### Installation footprint
+
+| R package dependencies | 0.9.1 (v0 API) | 0.12.0 (v1 API) |
+| :--- | ---: | ---: |
+| Direct required dependencies | 43 | 22 |
+| All required dependencies | 189 | 57 |
+| Direct optional dependencies (`Suggests`) | 6 | 5 |
+| All dependencies with `Suggests` | 216 | 89 |
+
+A default install requires 132 fewer packages (70%).
+With `install.packages(..., dependencies = TRUE)`, the count drops by 127
+packages (59%). The totals count non-base R dependencies, including indirect
+dependencies. We resolved both releases against the same November 2026
+Posit CRAN index.
+
+### Install benchmark with cached archives
+
+| Fresh R library | 0.9.1 (prebuilt igraph) | 0.9.1 (igraph from source) | 0.12.0 |
+| :--- | ---: | ---: | ---: |
+| Required dependencies only | 49.1 s | 90.8 s | 10.8 s |
+| Required and suggested dependencies | 127.1 s | 126.5 s | 11.9 s |
+
+Each time is the median of three installs in fresh Linux ARM64 Docker
+containers with R 4.6.2, 8 CPUs, and 32 GiB of RAM. The runs used the same
+local archive cache and kept the packages bundled with R.
+Both 0.9.1 configurations used igraph 2.3.4 and the same archives for all
+other packages.
 
 ### Breaking changes
 
 * Retired the v0 API. Legacy calls now stop with a deprecation error.
   Use immunarch 0.11.x to run v0 scripts.
   [Migration guide](https://immunomind.github.io/docs/tutorials/migration/)
+* Removed the bundled v0 datasets `immdata`, `bcrdata`, `genesegments`, and
+  `aaproperties`. Run `help("immunarch-v0-data")` for migration guidance.
+* Renamed the first argument of `vis()` from `.data` to `data`. Use
+  `vis(data = result)` or `vis(result)`.
 * Removed `data.table`, `dtplyr`, and other dependencies used only by v0.
 
 ---

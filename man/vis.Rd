@@ -4,10 +4,10 @@
 \alias{vis}
 \title{One function to visualise them all}
 \usage{
-vis(.data, ...)
+vis(data, ...)
 }
 \arguments{
-\item{.data}{The output from any immunarch analysis function. The function automatically resolves to a correct visualisation.}
+\item{data}{An analysis result or an \link[immundata:ImmunData]{immundata::ImmunData} object to plot.}
 
 \item{...}{Any other arguments, see the "Details" section for specific visualisation functions.}
 }

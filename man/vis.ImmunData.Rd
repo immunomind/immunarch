@@ -5,7 +5,7 @@
 \title{Visualise public receptor selection, incidence, or pairwise frequencies}
 \usage{
 \method{vis}{ImmunData}(
-  .data,
+  data,
   x = 1,
   y = 2,
   density = TRUE,
@@ -19,7 +19,7 @@
 )
 }
 \arguments{
-\item{.data}{An \link[immundata:ImmunData]{immundata::ImmunData} object with aggregated repertoires.}
+\item{data}{An \link[immundata:ImmunData]{immundata::ImmunData} object with aggregated repertoires.}
 
 \item{x}{Repertoire for the x-axis. Either a numeric repertoire index,
 repertoire ID, or a repertoire schema value.}

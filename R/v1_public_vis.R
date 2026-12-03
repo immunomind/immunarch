@@ -191,7 +191,7 @@ register_immunarch_visualisation(vis_vdj_public_impl, "vdj", "public")
 #' In pairwise plots, receptor proportions are shown on log-scaled axes.
 #' Point fill shows the log proportion ratio between the x and y repertoires.
 #'
-#' @param .data An [immundata::ImmunData] object with aggregated repertoires.
+#' @param data An [immundata::ImmunData] object with aggregated repertoires.
 #' @param x Repertoire for the x-axis. Either a numeric repertoire index,
 #'   repertoire ID, or a repertoire schema value.
 #' @param y Repertoire for the y-axis. Either a numeric repertoire index,
@@ -237,7 +237,7 @@ register_immunarch_visualisation(vis_vdj_public_impl, "vdj", "public")
 #' @method vis ImmunData
 #' @export
 vis.ImmunData <- function(
-  .data,
+  data,
   x = 1,
   y = 2,
   density = TRUE,
@@ -249,7 +249,7 @@ vis.ImmunData <- function(
   title = "Selected immune receptors across repertoires",
   ...
 ) {
-  idata <- .data
+  idata <- data
   checkmate::assert_r6(idata, "ImmunData")
   checkmate::assert_flag(density)
   checkmate::assert_flag(lm)

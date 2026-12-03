@@ -58,8 +58,6 @@ VignetteBuilder:
     knitr,
     rmarkdown
 Encoding: UTF-8
-LazyData: true
-LazyDataCompression: xz
 Roxygen: list(markdown = TRUE)
 Config/Needs/development: roxygen2
 Config/Needs/website: altdoc, rmarkdown

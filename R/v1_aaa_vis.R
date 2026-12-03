@@ -22,7 +22,7 @@
 #' is available at each domain's help page in the visualisation section.
 #' Take a look at the "See also" section down below to *see* links to the domains, which support visualisations.
 #'
-#' @param .data The output from any immunarch analysis function. The function automatically resolves to a correct visualisation.
+#' @param data An analysis result or an [immundata::ImmunData] object to plot.
 #' @param ... Any other arguments, see the "Details" section for specific visualisation functions.
 #'
 #' @details
@@ -62,6 +62,6 @@
 #' annotate_public(immdata) |> vis(plot = "incidence")
 #' }
 #' @export
-vis <- function(.data, ...) {
-  UseMethod("vis")
+vis <- function(data, ...) {
+  UseMethod("vis", data)
 }

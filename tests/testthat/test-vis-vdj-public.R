@@ -16,7 +16,7 @@ test_that("public plots preserve the original repertoire universe and abundance 
     idata$repertoires$imd_repertoire_id[match(as.character(actual$sample), idata$repertoires$sample)])
   expect_equal(dplyr::collect(selected) |> dplyr::arrange(row_id), before)
   collected <- vdj_public(idata, output = "df")
-  expect_equal(vis(collected, reference = idata, xval = "sample")$data, p$data)
+  expect_equal(vis(data = collected, reference = idata, xval = "sample")$data, p$data)
   expect_error(ggplot2::ggplotGrob(p), NA)
 })
 
@@ -78,7 +78,7 @@ test_that("public selection plots require a reference and saved original proport
   empty <- vdj_public(idata, make_public_filter(min_incidence = 99), output = "df")
   expect_error(vis(empty, reference = idata), "No selected receptors")
   # The existing default pairwise ImmunData plot keeps its meaning.
-  p <- vis(idata, density = FALSE, lm = FALSE)
+  p <- vis(x = 1, y = 2, data = idata, density = FALSE, lm = FALSE)
   expect_s3_class(p, "ggplot")
   expect_true(all(c("x", "y") %in% names(p$data)))
 })

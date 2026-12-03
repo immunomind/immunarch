@@ -351,10 +351,10 @@ im_ensure_vis_s3_for <- function(family, name) {
     return(invisible(FALSE))
   }
 
-  method <- function(.data, ...) {
+  method <- function(data, ...) {
     f <- IMMUNARCH_VIS_REGISTRY[[cls]]
     if (!is.function(f)) cli::cli_abort("Visualization for {.code {cls}} not found.")
-    f(.data, ...)
+    f(data, ...)
   }
 
   base::registerS3method("vis", cls, method, envir = .im_ns())

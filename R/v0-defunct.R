@@ -11,6 +11,24 @@
 #' @concept retired_api
 NULL
 
+#' Retired immunarch v0 data and formats
+#'
+#' Immunarch 0.12.0 removed the bundled v0 datasets `immdata`, `bcrdata`,
+#' `genesegments`, and `aaproperties`, and the codon tables `AA_TABLE` and
+#' `AA_TABLE_REVERSED`.
+#'
+#' Use `immundata::get_test_idata()` for a v1 example repertoire. Use
+#' immunarch 0.11.0 to access the original datasets and lookup tables.
+#' For help moving from the v0 data format to `ImmunData`, see the
+#' [migration guide](https://immunomind.github.io/docs/tutorials/migration/).
+#'
+#' @name immunarch-v0-data
+#' @aliases immdata bcrdata genesegments gene_segments genes segments GENE_SEGMENTS
+#' @aliases aaproperties aa_properties properties kidera KIDERA aa_prop AA_PROP atchley ATCHLEY
+#' @aliases aa_table AA_TABLE AA_TABLE_REVERSED immunr_data_format immunarch_data_format
+#' @concept retired_api
+NULL
+
 stop_v0_api <- function(what, with = NULL) {
   lifecycle::deprecate_stop(
     "0.12.0",
@@ -303,115 +321,115 @@ vis_textlogo <- function(...) stop_v0_api("vis_textlogo()")
 # Legacy result classes can still occur in saved analyses.
 
 #' @export
-vis.clonal_family <- function(.data, ...) stop_v0_api("vis.clonal_family()")
+vis.clonal_family <- function(data, ...) stop_v0_api("vis.clonal_family()")
 
 #' @export
-vis.clonal_family_tree <- function(.data, ...) stop_v0_api("vis.clonal_family_tree()")
+vis.clonal_family_tree <- function(data, ...) stop_v0_api("vis.clonal_family_tree()")
 
 #' @export
-vis.immunr_chao1 <- function(.data, ...) stop_v0_api("vis.immunr_chao1()")
+vis.immunr_chao1 <- function(data, ...) stop_v0_api("vis.immunr_chao1()")
 
 #' @export
-vis.immunr_clonal_prop <- function(.data, ...) stop_v0_api("vis.immunr_clonal_prop()")
+vis.immunr_clonal_prop <- function(data, ...) stop_v0_api("vis.immunr_clonal_prop()")
 
 #' @export
-vis.immunr_dbscan <- function(.data, ...) stop_v0_api("vis.immunr_dbscan()")
+vis.immunr_dbscan <- function(data, ...) stop_v0_api("vis.immunr_dbscan()")
 
 #' @export
-vis.immunr_div <- function(.data, ...) stop_v0_api("vis.immunr_div()")
+vis.immunr_div <- function(data, ...) stop_v0_api("vis.immunr_div()")
 
 #' @export
-vis.immunr_dxx <- function(.data, ...) stop_v0_api("vis.immunr_dxx()")
+vis.immunr_dxx <- function(data, ...) stop_v0_api("vis.immunr_dxx()")
 
 #' @export
-vis.immunr_dynamics <- function(.data, ...) stop_v0_api("vis.immunr_dynamics()")
+vis.immunr_dynamics <- function(data, ...) stop_v0_api("vis.immunr_dynamics()")
 
 #' @export
-vis.immunr_exp_clones <- function(.data, ...) stop_v0_api("vis.immunr_exp_clones()")
+vis.immunr_exp_clones <- function(data, ...) stop_v0_api("vis.immunr_exp_clones()")
 
 #' @export
-vis.immunr_exp_count <- function(.data, ...) stop_v0_api("vis.immunr_exp_count()")
+vis.immunr_exp_count <- function(data, ...) stop_v0_api("vis.immunr_exp_count()")
 
 #' @export
-vis.immunr_exp_len <- function(.data, ...) stop_v0_api("vis.immunr_exp_len()")
+vis.immunr_exp_len <- function(data, ...) stop_v0_api("vis.immunr_exp_len()")
 
 #' @export
-vis.immunr_exp_vol <- function(.data, ...) stop_v0_api("vis.immunr_exp_vol()")
+vis.immunr_exp_vol <- function(data, ...) stop_v0_api("vis.immunr_exp_vol()")
 
 #' @export
-vis.immunr_gene_usage <- function(.data, ...) stop_v0_api("vis.immunr_gene_usage()")
+vis.immunr_gene_usage <- function(data, ...) stop_v0_api("vis.immunr_gene_usage()")
 
 #' @export
-vis.immunr_ginisimp <- function(.data, ...) stop_v0_api("vis.immunr_ginisimp()")
+vis.immunr_ginisimp <- function(data, ...) stop_v0_api("vis.immunr_ginisimp()")
 
 #' @export
-vis.immunr_gu_matrix <- function(.data, ...) stop_v0_api("vis.immunr_gu_matrix()")
+vis.immunr_gu_matrix <- function(data, ...) stop_v0_api("vis.immunr_gu_matrix()")
 
 #' @export
-vis.immunr_hclust <- function(.data, ...) stop_v0_api("vis.immunr_hclust()")
+vis.immunr_hclust <- function(data, ...) stop_v0_api("vis.immunr_hclust()")
 
 #' @export
-vis.immunr_hill <- function(.data, ...) stop_v0_api("vis.immunr_hill()")
+vis.immunr_hill <- function(data, ...) stop_v0_api("vis.immunr_hill()")
 
 #' @export
-vis.immunr_homeo <- function(.data, ...) stop_v0_api("vis.immunr_homeo()")
+vis.immunr_homeo <- function(data, ...) stop_v0_api("vis.immunr_homeo()")
 
 #' @export
-vis.immunr_inc_overlap <- function(.data, ...) stop_v0_api("vis.immunr_inc_overlap()")
+vis.immunr_inc_overlap <- function(data, ...) stop_v0_api("vis.immunr_inc_overlap()")
 
 #' @export
-vis.immunr_invsimp <- function(.data, ...) stop_v0_api("vis.immunr_invsimp()")
+vis.immunr_invsimp <- function(data, ...) stop_v0_api("vis.immunr_invsimp()")
 
 #' @export
-vis.immunr_kmeans <- function(.data, ...) stop_v0_api("vis.immunr_kmeans()")
+vis.immunr_kmeans <- function(data, ...) stop_v0_api("vis.immunr_kmeans()")
 
 #' @export
-vis.immunr_kmer_profile_pfm <- function(.data, ...) stop_v0_api("vis.immunr_kmer_profile_pfm()")
+vis.immunr_kmer_profile_pfm <- function(data, ...) stop_v0_api("vis.immunr_kmer_profile_pfm()")
 
 #' @export
-vis.immunr_kmer_profile_ppm <- function(.data, ...) stop_v0_api("vis.immunr_kmer_profile_ppm()")
+vis.immunr_kmer_profile_ppm <- function(data, ...) stop_v0_api("vis.immunr_kmer_profile_ppm()")
 
 #' @export
-vis.immunr_kmer_profile_pwm <- function(.data, ...) stop_v0_api("vis.immunr_kmer_profile_pwm()")
+vis.immunr_kmer_profile_pwm <- function(data, ...) stop_v0_api("vis.immunr_kmer_profile_pwm()")
 
 #' @export
-vis.immunr_kmer_profile_self <- function(.data, ...) stop_v0_api("vis.immunr_kmer_profile_self()")
+vis.immunr_kmer_profile_self <- function(data, ...) stop_v0_api("vis.immunr_kmer_profile_self()")
 
 #' @export
-vis.immunr_kmer_table <- function(.data, ...) stop_v0_api("vis.immunr_kmer_table()")
+vis.immunr_kmer_table <- function(data, ...) stop_v0_api("vis.immunr_kmer_table()")
 
 #' @export
-vis.immunr_mds <- function(.data, ...) stop_v0_api("vis.immunr_mds()")
+vis.immunr_mds <- function(data, ...) stop_v0_api("vis.immunr_mds()")
 
 #' @export
-vis.immunr_ov_matrix <- function(.data, ...) stop_v0_api("vis.immunr_ov_matrix()")
+vis.immunr_ov_matrix <- function(data, ...) stop_v0_api("vis.immunr_ov_matrix()")
 
 #' @export
-vis.immunr_pca <- function(.data, ...) stop_v0_api("vis.immunr_pca()")
+vis.immunr_pca <- function(data, ...) stop_v0_api("vis.immunr_pca()")
 
 #' @export
-vis.immunr_public_repertoire <- function(.data, ...) stop_v0_api("vis.immunr_public_repertoire()")
+vis.immunr_public_repertoire <- function(data, ...) stop_v0_api("vis.immunr_public_repertoire()")
 
 #' @export
-vis.immunr_public_statistics <- function(.data, ...) stop_v0_api("vis.immunr_public_statistics()")
+vis.immunr_public_statistics <- function(data, ...) stop_v0_api("vis.immunr_public_statistics()")
 
 #' @export
-vis.immunr_rare_prop <- function(.data, ...) stop_v0_api("vis.immunr_rare_prop()")
+vis.immunr_rare_prop <- function(data, ...) stop_v0_api("vis.immunr_rare_prop()")
 
 #' @export
-vis.immunr_rarefaction <- function(.data, ...) stop_v0_api("vis.immunr_rarefaction()")
+vis.immunr_rarefaction <- function(data, ...) stop_v0_api("vis.immunr_rarefaction()")
 
 #' @export
-vis.immunr_spectr <- function(.data, ...) stop_v0_api("vis.immunr_spectr()")
+vis.immunr_spectr <- function(data, ...) stop_v0_api("vis.immunr_spectr()")
 
 #' @export
-vis.immunr_spectr_nogene <- function(.data, ...) stop_v0_api("vis.immunr_spectr_nogene()")
+vis.immunr_spectr_nogene <- function(data, ...) stop_v0_api("vis.immunr_spectr_nogene()")
 
 #' @export
-vis.immunr_top_prop <- function(.data, ...) stop_v0_api("vis.immunr_top_prop()")
+vis.immunr_top_prop <- function(data, ...) stop_v0_api("vis.immunr_top_prop()")
 
 #' @export
-vis.immunr_tsne <- function(.data, ...) stop_v0_api("vis.immunr_tsne()")
+vis.immunr_tsne <- function(data, ...) stop_v0_api("vis.immunr_tsne()")
 
 #' @export
-vis.step_failure_ignored <- function(.data, ...) stop_v0_api("vis.step_failure_ignored()")
+vis.step_failure_ignored <- function(data, ...) stop_v0_api("vis.step_failure_ignored()")
