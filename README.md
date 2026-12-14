@@ -33,10 +33,11 @@
     <img alt="GitHub Issues"
          src="https://img.shields.io/github/issues/immunomind/immunarch?style=flat-square">
   </a>
-  <a href="https://doi.org/10.5281/zenodo.3367200">
-    <img alt="DOI"
-         src="https://zenodo.org/badge/DOI/10.5281/zenodo.3367200.svg">
+  <a href="https://hub.docker.com/r/immunomind/immunarch">
+    <img alt="Docker Pulls"
+         src="https://img.shields.io/docker/pulls/immunomind/immunarch?style=flat-square">
   </a>
+
 </div>
 
 <p align="center">
@@ -131,6 +132,7 @@ whatever comes next.
 - ⚡ [Quick Start](#quick-start)
 - [📄 Documentation](#documentation)
 - [🪲 Bugs and Issues](#bugs-and-issues)
+- 🐳 [Containers](#containers)
 - 🏷 [About](#about)
   - [Citation](#citation)
   - [License](#license)
@@ -281,6 +283,54 @@ We are always open to contributions. There are three ways to contribute:
    fork the repository and make a pull request with the bugfix or improvement.
 
 3. Find an existing issue and help others resolve this.
+
+<a name="containers"></a>
+
+## 🐳 Containers
+
+The Docker container includes R, compiled DuckDB, `immunarch`, and the R packages it needs.
+The examples below use the latest released version of the package.
+For all versions and the development pre-release, see the
+[Docker Hub tag list](https://hub.docker.com/r/immunomind/immunarch/tags).
+
+To work with `immunarch` from inside a container, 
+open a terminal in the folder where you keep your data and R scripts.
+The commands below open R with that folder available as `/work`.
+Any results you save there will appear in your project folder.
+Once R opens, type `library(immunarch)`.
+
+### Docker
+
+Docker downloads the image the first time you run this command.
+
+```sh
+docker run --rm -it --volume "$PWD:/work" --workdir /work \
+  immunomind/immunarch:latest R
+```
+
+### Apptainer and SingularityCE on a cluster
+
+Below, you can see examples on how to use one of the two most common Docker conversion tools.
+The first command downloads the image and saves it as a `.sif` file.
+The second command uses that file to open R.
+Keep the `.sif` file so you can run `immunarch` again without another download.
+
+#### Apptainer
+
+```sh
+apptainer pull immunarch-latest.sif docker://immunomind/immunarch:latest
+apptainer exec --bind "$PWD:/work" --pwd /work immunarch-latest.sif R
+```
+
+#### SingularityCE
+
+```sh
+singularity pull immunarch-latest.sif docker://immunomind/immunarch:latest
+singularity exec --bind "$PWD:/work" --pwd /work immunarch-latest.sif R
+```
+
+[Apptainer guide](https://apptainer.org/docs/user/main/docker_and_oci.html) ·
+[SingularityCE guide](https://docs.sylabs.io/guides/latest/user-guide/cli/singularity_pull.html)
 
 <a name="about"></a>
 

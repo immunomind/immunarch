@@ -4,3 +4,6 @@
 *.Rproj
 analysis
 dev
+
+data/nonbuild
+tests

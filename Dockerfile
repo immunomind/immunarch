@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 FROM r-base
 
 # Use the sid suite for consistent versions across system dependencies
@@ -21,14 +22,9 @@ RUN R -e 'install.packages("DBI"); \
     install.packages("duckdb", repos = repos, dependencies = FALSE); \
     stopifnot(requireNamespace("duckdb", quietly = TRUE))'
 
-# Copy source files to the image
-COPY . /immunarch-src/
-
-# Install Immunarch from source
-RUN R -e 'remotes::install_local("/immunarch-src", dependencies = NA, upgrade = "never")'
-
-# Delete Immunarch source from the image
-RUN rm -rf /immunarch-src
+# Mount the source only during installation to keep it out of the image layers
+RUN --mount=type=bind,source=.,target=/immunarch-src,rw \
+    R -e 'remotes::install_local("/immunarch-src", dependencies = NA, upgrade = "never")'
 
 # Check that immunarch loads
 RUN R -e 'library("immunarch")'
